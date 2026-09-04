@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FaSearch, FaBuilding, FaHome, FaCity, FaLandmark, FaArrowRight } from 'react-icons/fa'
+import { FaSearch, FaBuilding, FaHome, FaCity, FaLandmark, FaArrowRight, FaTag, FaKey } from 'react-icons/fa'
 import { MdLocationOn } from 'react-icons/md'
 import { properties } from '../data/properties'
 import { useLanguage } from '../context/LanguageContext'
@@ -28,8 +28,46 @@ function Home() {
     window.location.href = `/properties?${params.toString()}`
   }
 
+  const getTitle = (property) => {
+    if (typeof property.title === 'object') {
+      return property.title[language] || property.title.en
+    }
+    return property.title
+  }
+
+  const getCityName = (city) => {
+    const cityMap = {
+      'Cairo': t.cairo,
+      'Alexandria': t.alexandria,
+      'Giza': t.giza,
+      'Luxor': t.luxor,
+      'Aswan': t.aswan,
+      'Sharm El Sheikh': t.sharmElSheikh
+    }
+    return cityMap[city] || city
+  }
+
+  const getTypeName = (type) => {
+    const typeMap = {
+      'Apartment': t.apartment,
+      'Villa': t.villa,
+      'Penthouse': t.penthouse,
+      'Duplex': t.duplex,
+      'Studio': t.studio
+    }
+    return typeMap[type] || type
+  }
+
+  const getPriceDisplay = (property) => {
+    if (property.listingType === 'rent') {
+      return `${property.price.toLocaleString()} EGP / ${language === 'ar' ? 'شهرياً' : 'month'}`
+    }
+    return `${property.price.toLocaleString()} EGP`
+  }
+
   return (
     <div dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-amber-900 to-orange-800 text-white">
         <div className="absolute inset-0 bg-black/40"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
@@ -104,6 +142,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Featured Properties */}
       <section className="py-16 bg-gradient-to-b from-amber-50 to-orange-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -112,70 +151,63 @@ function Home() {
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {featuredProperties.map(property => {
-  const getTitle = () => {
-    if (typeof property.title === 'object') {
-      return property.title[language] || property.title.en
-    }
-    return property.title
-  }
-
-  const getCityName = (city) => {
-    const cityMap = {
-      'Cairo': t.cairo,
-      'Alexandria': t.alexandria,
-      'Giza': t.giza,
-      'Luxor': t.luxor,
-      'Aswan': t.aswan,
-      'Sharm El Sheikh': t.sharmElSheikh
-    }
-    return cityMap[city] || city
-  }
-
-  const getTypeName = (type) => {
-    const typeMap = {
-      'Apartment': t.apartment,
-      'Villa': t.villa,
-      'Penthouse': t.penthouse,
-      'Duplex': t.duplex,
-      'Studio': t.studio
-    }
-    return typeMap[type] || type
-  }
-
-  return (
-    <div key={property.id} className="card">
-      <img 
-        src={property.image} 
-        alt={getTitle()}
-        className="w-full h-56 object-cover"
-      />
-      <div className="p-6">
-        <div className="flex items-center justify-between mb-3">
-          <span className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold">
-            {getTypeName(property.type)}
-          </span>
-          <span className="text-2xl font-bold text-amber-600">
-            {property.price.toLocaleString()} EGP
-          </span>
-        </div>
-        <h3 className="text-xl font-semibold text-gray-800 mb-2">{getTitle()}</h3>
-        <p className="text-gray-600 mb-4 flex items-center">
-          <MdLocationOn className="mr-1 text-red-500" />
-          {getCityName(property.location)}
-        </p>
-        <div className="flex justify-between text-sm text-gray-500 mb-4">
-          <span>{property.bedrooms} {t.bedrooms}</span>
-          <span>{property.bathrooms} {t.bathrooms}</span>
-          <span>{property.area} m²</span>
-        </div>
-        <Link to={`/property/${property.id}`} className="btn-secondary w-full block text-center">
-          {t.viewDetails} <FaArrowRight className="inline ml-2" />
-        </Link>
-      </div>
-    </div>
-  )
-})}
+            {featuredProperties.map(property => (
+              <div key={property.id} className="card">
+                {/* Image with Badges */}
+                <div className="relative">
+                  <img 
+                    src={property.image} 
+                    alt={getTitle(property)}
+                    className="w-full h-56 object-cover"
+                  />
+                  
+                  {/* Listing Type Badge (Sale/Rent) */}
+                  <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-sm font-semibold text-white flex items-center gap-1 ${
+                    property.listingType === 'sale' 
+                      ? 'bg-green-600' 
+                      : 'bg-blue-600'
+                  }`}>
+                    {property.listingType === 'sale' ? (
+                      <>
+                        <FaTag className="text-xs" />
+                        {language === 'ar' ? 'للبيع' : 'For Sale'}
+                      </>
+                    ) : (
+                      <>
+                        <FaKey className="text-xs" />
+                        {language === 'ar' ? 'للإيجار' : 'For Rent'}
+                      </>
+                    )}
+                  </span>
+                  
+                  {/* Property Type Badge */}
+                  <span className="absolute bottom-4 left-4 bg-amber-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
+                    {getTypeName(property.type)}
+                  </span>
+                </div>
+                
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-2xl font-bold text-amber-600">
+                      {getPriceDisplay(property)}
+                    </span>
+                  </div>
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2">{getTitle(property)}</h3>
+                  <p className="text-gray-600 mb-4 flex items-center">
+                    <MdLocationOn className="mr-1 text-red-500" />
+                    {getCityName(property.location)}
+                  </p>
+                  <div className="flex justify-between text-sm text-gray-500 mb-4">
+                    <span>{property.bedrooms} {t.bedrooms}</span>
+                    <span>{property.bathrooms} {t.bathrooms}</span>
+                    <span>{property.area} m²</span>
+                  </div>
+                  <Link to={`/property/${property.id}`} className="btn-secondary w-full block text-center">
+                    {t.viewDetails} <FaArrowRight className="inline ml-2" />
+                  </Link>
+                </div>
+              </div>
+            ))}
           </div>
           
           <div className="text-center mt-12">
@@ -186,6 +218,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Why Choose Us */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">

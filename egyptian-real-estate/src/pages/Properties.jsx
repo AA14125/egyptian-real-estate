@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FaHeart, FaRegHeart, FaFilter, FaTag, FaKey } from 'react-icons/fa'
 import { MdLocationOn } from 'react-icons/md'
 import { properties } from '../data/properties'
@@ -18,23 +18,29 @@ function Properties({ favorites, toggleFavorite }) {
   })
   const [showFilters, setShowFilters] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
   const { language } = useLanguage()
   const t = translations[language]
 
+  // Sync filters with URL parameters
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search)
-    const search = searchParams.get('search')
-    const locationFilter = searchParams.get('location')
-    const listingType = searchParams.get('listingType')
+    const listingType = searchParams.get('listingType') || 'all'
+    const locationFilter = searchParams.get('location') || ''
+    const search = searchParams.get('search') || ''
+    const type = searchParams.get('type') || ''
     
-    const newFilters = { ...filters }
-    
-    if (search) newFilters.search = search
-    if (locationFilter) newFilters.location = locationFilter
-    if (listingType) newFilters.listingType = listingType
+    const newFilters = {
+      ...filters,
+      listingType,
+      location: locationFilter,
+      search,
+      type
+    }
     
     setFilters(newFilters)
     applyFilters(newFilters)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.search])
 
   const applyFilters = (filterValues) => {
@@ -102,6 +108,21 @@ function Properties({ favorites, toggleFavorite }) {
     const newFilters = { ...filters, listingType: type }
     setFilters(newFilters)
     applyFilters(newFilters)
+    
+    // Update URL
+    const searchParams = new URLSearchParams(location.search)
+    
+    if (type === 'all') {
+      searchParams.delete('listingType')
+    } else {
+      searchParams.set('listingType', type)
+    }
+    
+    const queryString = searchParams.toString()
+    const newUrl = queryString ? `/properties?${queryString}` : '/properties'
+    
+    // Update URL without reloading
+    navigate(newUrl, { replace: true })
   }
 
   const resetFilters = () => {
@@ -115,6 +136,9 @@ function Properties({ favorites, toggleFavorite }) {
     }
     setFilters(defaultFilters)
     setFilteredProperties(properties)
+    
+    // Clear URL
+    navigate('/properties', { replace: true })
   }
 
   const getTitle = (property) => {
@@ -285,8 +309,6 @@ function Properties({ favorites, toggleFavorite }) {
       <div className="mb-6">
         <p className="text-gray-600">
           {filteredProperties.length} {t.propertiesFound}
-          {filters.listingType === 'sale' && ` (${language === 'ar' ? 'للبيع' : 'For Sale'})`}
-          {filters.listingType === 'rent' && ` (${language === 'ar' ? 'للإيجار' : 'For Rent'})`}
         </p>
       </div>
 
