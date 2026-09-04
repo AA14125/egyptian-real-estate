@@ -7,11 +7,12 @@ export const properties = [
     },
     location: "Cairo",
     type: "Apartment",
+    listingType: "sale",  // "sale" or "rent"
     price: 8500000,
+    pricePerMonth: 25000,  // For rent properties
     bedrooms: 3,
     bathrooms: 2,
     area: 250,
-    // Add coordinates
     coordinates: {
       lat: 30.0611,
       lng: 31.2185
@@ -36,6 +37,7 @@ export const properties = [
     },
     location: "Alexandria",
     type: "Villa",
+    listingType: "sale",
     price: 12500000,
     bedrooms: 5,
     bathrooms: 4,
@@ -63,6 +65,7 @@ export const properties = [
     },
     location: "Cairo",
     type: "Penthouse",
+    listingType: "sale",
     price: 15000000,
     bedrooms: 4,
     bathrooms: 3,
@@ -90,7 +93,8 @@ export const properties = [
     },
     location: "Cairo",
     type: "Apartment",
-    price: 4500000,
+    listingType: "rent",
+    price: 15000,
     bedrooms: 2,
     bathrooms: 1,
     area: 180,
@@ -103,8 +107,8 @@ export const properties = [
       "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
     ],
     description: {
-      en: "Charming historic apartment with beautiful architectural details.",
-      ar: "شقة تاريخية ساحرة بتفاصيل معمارية جميلة."
+      en: "Charming historic apartment available for rent in downtown Cairo.",
+      ar: "شقة تاريخية ساحرة متاحة للإيجار في وسط القاهرة."
     },
     amenities: ["WiFi", "Elevator", "Security", "Air Conditioning"]
   },
@@ -116,7 +120,8 @@ export const properties = [
     },
     location: "Cairo",
     type: "Duplex",
-    price: 9800000,
+    listingType: "rent",
+    price: 35000,
     bedrooms: 4,
     bathrooms: 3,
     area: 320,
@@ -130,8 +135,8 @@ export const properties = [
       "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&h=600&fit=crop"
     ],
     description: {
-      en: "Beautiful duplex apartment with stunning Nile views.",
-      ar: "شقة دوبلكس جميلة مع إطلالات نيلية مذهلة."
+      en: "Beautiful duplex apartment with stunning Nile views available for rent.",
+      ar: "شقة دوبلكس جميلة مع إطلالات نيلية مذهلة متاحة للإيجار."
     },
     amenities: ["WiFi", "Parking", "Elevator", "Security", "Garden", "Air Conditioning"]
   },
@@ -143,6 +148,7 @@ export const properties = [
     },
     location: "Sharm El Sheikh",
     type: "Villa",
+    listingType: "sale",
     price: 18000000,
     bedrooms: 6,
     bathrooms: 5,
@@ -160,5 +166,59 @@ export const properties = [
       ar: "فيلا فاخرة مذهلة مع مسبح خاص وإطلالات على البحر الأحمر."
     },
     amenities: ["WiFi", "Parking", "Swimming Pool", "Garden", "Security", "Gym", "Air Conditioning"]
+  },
+  {
+    id: 7,
+    title: {
+      en: "Garden Apartment in Giza",
+      ar: "شقة بحديقة في الجيزة"
+    },
+    location: "Giza",
+    type: "Apartment",
+    listingType: "rent",
+    price: 12000,
+    bedrooms: 3,
+    bathrooms: 2,
+    area: 200,
+    coordinates: {
+      lat: 29.9870,
+      lng: 31.2118
+    },
+    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Cozy garden apartment available for rent in a quiet neighborhood.",
+      ar: "شقة مريحة بحديقة متاحة للإيجار في حي هادئ."
+    },
+    amenities: ["WiFi", "Parking", "Garden", "Security", "Air Conditioning"]
+  },
+  {
+    id: 8,
+    title: {
+      en: "Riverside Studio in Aswan",
+      ar: "استوديو على ضفاف النيل في أسوان"
+    },
+    location: "Aswan",
+    type: "Studio",
+    listingType: "sale",
+    price: 1500000,
+    bedrooms: 1,
+    bathrooms: 1,
+    area: 75,
+    coordinates: {
+      lat: 24.0889,
+      lng: 32.8998
+    },
+    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Charming riverside studio with beautiful Nile views.",
+      ar: "استوديو ساحر على ضفاف النيل مع إطلالات جميلة."
+    },
+    amenities: ["WiFi", "Air Conditioning", "Cable TV"]
   }
 ]

@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt } from 'react-icons/fa'
+import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaTag, FaKey } from 'react-icons/fa'
 import { properties } from '../data/properties'
 import ImageGallery from '../components/ImageGallery'
 import AmenitiesList from '../components/AmenitiesList'
+import PropertyMap from '../components/PropertyMap'
 import { useLanguage } from '../context/LanguageContext'
 import { translations } from '../data/translations'
 
@@ -52,8 +53,16 @@ function PropertyDetail({ favorites, toggleFavorite }) {
     return cityMap[city] || city
   }
 
+  const getPriceDisplay = () => {
+    if (property.listingType === 'rent') {
+      return `${property.price.toLocaleString()} EGP / ${language === 'ar' ? 'شهرياً' : 'month'}`
+    }
+    return `${property.price.toLocaleString()} EGP`
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      {/* Breadcrumb */}
       <div className="mb-6">
         <Link to="/" className="text-amber-600 hover:text-amber-700">{t.home}</Link>
         <span className="mx-2 text-gray-400">/</span>
@@ -63,11 +72,25 @@ function PropertyDetail({ favorites, toggleFavorite }) {
       </div>
 
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+        {/* Image Gallery */}
         <ImageGallery images={images} title={getTitle()} />
 
         <div className="p-6 md:p-8">
+          {/* Title and Price Section */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
             <div>
+              {/* Listing Type Badge */}
+              <span className={`inline-block px-3 py-1 rounded-full text-sm font-semibold mb-2 ${
+                property.listingType === 'sale' 
+                  ? 'bg-green-100 text-green-700' 
+                  : 'bg-blue-100 text-blue-700'
+              }`}>
+                {property.listingType === 'sale' 
+                  ? (language === 'ar' ? 'للبيع' : 'For Sale')
+                  : (language === 'ar' ? 'للإيجار' : 'For Rent')
+                }
+              </span>
+              
               <h1 className="text-2xl md:text-3xl font-bold text-gray-800 mb-2">{getTitle()}</h1>
               <p className="text-gray-600 flex items-center text-lg">
                 <FaMapMarkerAlt className="mr-2 text-red-500" />
@@ -76,7 +99,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
             <div className="text-left md:text-right mt-4 md:mt-0">
               <p className="text-3xl md:text-4xl font-bold text-amber-600 mb-2">
-                {property.price.toLocaleString()} EGP
+                {getPriceDisplay()}
               </p>
               <button
                 onClick={() => toggleFavorite(property.id)}
@@ -91,6 +114,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           </div>
 
+          {/* Key Details */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <div className="bg-amber-50 p-4 rounded-lg text-center">
               <FaBed className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
@@ -114,11 +138,31 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           </div>
 
+          {/* Description */}
           <div className="mb-8">
             <h2 className="text-2xl font-semibold text-gray-800 mb-4">{t.description}</h2>
             <p className="text-gray-600 leading-relaxed">{getDescription()}</p>
           </div>
 
+          {/* Map Section */}
+          <div className="mb-8">
+            <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+              {language === 'ar' ? 'موقع العقار' : 'Property Location'}
+            </h2>
+            <div className="rounded-lg overflow-hidden border border-gray-200">
+              <PropertyMap 
+                coordinates={property.coordinates}
+                location={getCityName(property.location)}
+                title={getTitle()}
+              />
+            </div>
+            <p className="text-sm text-gray-500 mt-2">
+              <FaMapMarkerAlt className="inline mr-1 text-red-500" />
+              {getCityName(property.location)}
+            </p>
+          </div>
+
+          {/* Amenities */}
           {property.amenities && property.amenities.length > 0 && (
             <div className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-800 mb-4">{t.amenities}</h2>
@@ -126,6 +170,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           )}
 
+          {/* Contact Agent */}
           <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg p-6">
             <h2 className="text-2xl font-semibold text-gray-800 mb-4">{t.contactAgent}</h2>
             <div className="flex flex-col md:flex-row gap-4">

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { FaHeart, FaRegHeart, FaFilter } from 'react-icons/fa'
+import { FaHeart, FaRegHeart, FaFilter, FaTag, FaKey } from 'react-icons/fa'
 import { MdLocationOn } from 'react-icons/md'
 import { properties } from '../data/properties'
 import { useLanguage } from '../context/LanguageContext'
@@ -13,7 +13,8 @@ function Properties({ favorites, toggleFavorite }) {
     type: '',
     minPrice: '',
     maxPrice: '',
-    sortBy: 'newest'
+    sortBy: 'newest',
+    listingType: 'all'
   })
   const [showFilters, setShowFilters] = useState(false)
   const location = useLocation()
@@ -24,32 +25,48 @@ function Properties({ favorites, toggleFavorite }) {
     const searchParams = new URLSearchParams(location.search)
     const search = searchParams.get('search')
     const locationFilter = searchParams.get('location')
+    const listingType = searchParams.get('listingType')
     
-    if (search || locationFilter) {
-      const newFilters = { ...filters, location: locationFilter || '', search: search || '' }
-      applyFilters(newFilters)
-    }
+    const newFilters = { ...filters }
+    
+    if (search) newFilters.search = search
+    if (locationFilter) newFilters.location = locationFilter
+    if (listingType) newFilters.listingType = listingType
+    
+    setFilters(newFilters)
+    applyFilters(newFilters)
   }, [location.search])
 
   const applyFilters = (filterValues) => {
     let result = [...properties]
 
+    // Filter by listing type
+    if (filterValues.listingType && filterValues.listingType !== 'all') {
+      result = result.filter(p => p.listingType === filterValues.listingType)
+    }
+
+    // Search filter
     if (filterValues.search) {
       result = result.filter(p => {
         const title = typeof p.title === 'object' ? p.title.en : p.title
+        const titleAr = typeof p.title === 'object' ? p.title.ar : p.title
         return title.toLowerCase().includes(filterValues.search.toLowerCase()) ||
+          titleAr.toLowerCase().includes(filterValues.search.toLowerCase()) ||
           p.location.toLowerCase().includes(filterValues.search.toLowerCase())
       })
     }
 
+    // Location filter
     if (filterValues.location) {
       result = result.filter(p => p.location === filterValues.location)
     }
 
+    // Type filter
     if (filterValues.type) {
       result = result.filter(p => p.type === filterValues.type)
     }
 
+    // Price filters
     if (filterValues.minPrice) {
       result = result.filter(p => p.price >= Number(filterValues.minPrice))
     }
@@ -57,6 +74,7 @@ function Properties({ favorites, toggleFavorite }) {
       result = result.filter(p => p.price <= Number(filterValues.maxPrice))
     }
 
+    // Sorting
     switch (filterValues.sortBy) {
       case 'price-low':
         result.sort((a, b) => a.price - b.price)
@@ -80,13 +98,20 @@ function Properties({ favorites, toggleFavorite }) {
     applyFilters(newFilters)
   }
 
+  const handleListingTypeChange = (type) => {
+    const newFilters = { ...filters, listingType: type }
+    setFilters(newFilters)
+    applyFilters(newFilters)
+  }
+
   const resetFilters = () => {
     const defaultFilters = {
       location: '',
       type: '',
       minPrice: '',
       maxPrice: '',
-      sortBy: 'newest'
+      sortBy: 'newest',
+      listingType: 'all'
     }
     setFilters(defaultFilters)
     setFilteredProperties(properties)
@@ -122,6 +147,13 @@ function Properties({ favorites, toggleFavorite }) {
     return typeMap[type] || type
   }
 
+  const getPriceDisplay = (property) => {
+    if (property.listingType === 'rent') {
+      return `${property.price.toLocaleString()} EGP / ${language === 'ar' ? 'شهرياً' : 'month'}`
+    }
+    return `${property.price.toLocaleString()} EGP`
+  }
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       <div className="text-center mb-8">
@@ -129,6 +161,43 @@ function Properties({ favorites, toggleFavorite }) {
         <p className="text-gray-600">{t.findPerfectHome}</p>
       </div>
 
+      {/* Listing Type Toggle Buttons */}
+      <div className="flex justify-center gap-4 mb-8">
+        <button
+          onClick={() => handleListingTypeChange('all')}
+          className={`px-8 py-3 rounded-lg font-semibold transition-all ${
+            filters.listingType === 'all'
+              ? 'bg-amber-600 text-white shadow-lg'
+              : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+          }`}
+        >
+          {language === 'ar' ? 'الكل' : 'All Properties'}
+        </button>
+        <button
+          onClick={() => handleListingTypeChange('sale')}
+          className={`px-8 py-3 rounded-lg font-semibold transition-all flex items-center ${
+            filters.listingType === 'sale'
+              ? 'bg-green-600 text-white shadow-lg'
+              : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+          }`}
+        >
+          <FaTag className="mr-2" />
+          {language === 'ar' ? 'للبيع' : 'For Sale'}
+        </button>
+        <button
+          onClick={() => handleListingTypeChange('rent')}
+          className={`px-8 py-3 rounded-lg font-semibold transition-all flex items-center ${
+            filters.listingType === 'rent'
+              ? 'bg-blue-600 text-white shadow-lg'
+              : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-300'
+          }`}
+        >
+          <FaKey className="mr-2" />
+          {language === 'ar' ? 'للإيجار' : 'For Rent'}
+        </button>
+      </div>
+
+      {/* Filters Panel */}
       <div className="bg-white rounded-lg shadow-md p-6 mb-8">
         <button 
           onClick={() => setShowFilters(!showFilters)}
@@ -212,10 +281,16 @@ function Properties({ favorites, toggleFavorite }) {
         )}
       </div>
 
+      {/* Results Count */}
       <div className="mb-6">
-        <p className="text-gray-600">{filteredProperties.length} {t.propertiesFound}</p>
+        <p className="text-gray-600">
+          {filteredProperties.length} {t.propertiesFound}
+          {filters.listingType === 'sale' && ` (${language === 'ar' ? 'للبيع' : 'For Sale'})`}
+          {filters.listingType === 'rent' && ` (${language === 'ar' ? 'للإيجار' : 'For Rent'})`}
+        </p>
       </div>
 
+      {/* Properties Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProperties.map(property => (
           <div key={property.id} className="card relative">
@@ -229,18 +304,30 @@ function Properties({ favorites, toggleFavorite }) {
                 <FaRegHeart className="text-gray-500 text-xl" />
               )}
             </button>
-            <img 
-              src={property.image} 
-              alt={getTitle(property)}
-              className="w-full h-56 object-cover"
-            />
+            <div className="relative">
+              <img 
+                src={property.image} 
+                alt={getTitle(property)}
+                className="w-full h-56 object-cover"
+              />
+              <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-sm font-semibold ${
+                property.listingType === 'sale' 
+                  ? 'bg-green-600 text-white' 
+                  : 'bg-blue-600 text-white'
+              }`}>
+                {property.listingType === 'sale' 
+                  ? (language === 'ar' ? 'للبيع' : 'For Sale')
+                  : (language === 'ar' ? 'للإيجار' : 'For Rent')
+                }
+              </span>
+            </div>
             <div className="p-6">
               <div className="flex items-center justify-between mb-3">
                 <span className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold">
                   {getTypeName(property.type)}
                 </span>
-                <span className="text-2xl font-bold text-amber-600">
-                  {property.price.toLocaleString()} EGP
+                <span className="text-xl font-bold text-amber-600">
+                  {getPriceDisplay(property)}
                 </span>
               </div>
               <h3 className="text-xl font-semibold text-gray-800 mb-2">{getTitle(property)}</h3>
