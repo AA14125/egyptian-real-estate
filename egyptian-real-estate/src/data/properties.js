@@ -17,17 +17,17 @@ export const properties = [
       lat: 30.0611,
       lng: 31.2185
     },
-    image: "/src/assets/1/1.jpeg",
+    image: "/images/properties/1/1.jpeg",
     images: [
-      "/egypt-real-estate/src/assets/1/1.jpeg",
-      "/src/assets/1/2.jpeg",
-      "/src/assets/1/3.jpeg",
-      "/src/assets/1/4.jpeg",
-      "/src/assets/1/5.jpeg",
-      "/src/assets/1/6.jpeg",
-      "/src/assets/1/7.jpeg",
-      "/src/assets/1/8.jpeg",
-      "/src/assets/1/9.jpeg"
+      "/images/properties/1/1.jpeg",
+      "/images/properties/1/2.jpeg",
+      "/images/properties/1/3.jpeg",
+      "/images/properties/1/4.jpeg",
+      "/images/properties/1/5.jpeg",
+      "/images/properties/1/6.jpeg",
+      "/images/properties/1/7.jpeg",
+      "/images/properties/1/8.jpeg",
+      "/images/properties/1/9.jpeg",
     ],
     description: {
       en: "Stunning luxury apartment in the heart of Zamalek with Nile views.",
