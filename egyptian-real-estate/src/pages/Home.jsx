@@ -153,7 +153,7 @@ function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProperties.map(property => (
               <div key={property.id} className="card">
-                {/* Image with Badges */}
+                {/* Image with Sale/Rent Badge Only */}
                 <div className="relative">
                   <img 
                     src={property.image} 
@@ -178,11 +178,6 @@ function Home() {
                         {language === 'ar' ? 'للإيجار' : 'For Rent'}
                       </>
                     )}
-                  </span>
-                  
-                  {/* Property Type Badge */}
-                  <span className="absolute bottom-4 left-4 bg-amber-600 text-white px-3 py-1 rounded-full text-sm font-semibold">
-                    {getTypeName(property.type)}
                   </span>
                 </div>
                 

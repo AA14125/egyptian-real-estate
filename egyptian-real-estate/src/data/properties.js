@@ -17,11 +17,17 @@ export const properties = [
       lat: 30.0611,
       lng: 31.2185
     },
-    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop",
+    image: "/src/assets/1/1.jpeg",
     images: [
-      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
-      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&h=600&fit=crop"
+      "/src/assets/1/1.jpeg",
+      "/src/assets/1/2.jpeg",
+      "/src/assets/1/3.jpeg",
+      "/src/assets/1/4.jpeg",
+      "/src/assets/1/5.jpeg",
+      "/src/assets/1/6.jpeg",
+      "/src/assets/1/7.jpeg",
+      "/src/assets/1/8.jpeg",
+      "/src/assets/1/9.jpeg"
     ],
     description: {
       en: "Stunning luxury apartment in the heart of Zamalek with Nile views.",
