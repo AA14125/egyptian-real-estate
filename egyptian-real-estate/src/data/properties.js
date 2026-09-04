@@ -19,7 +19,7 @@ export const properties = [
     },
     image: "/src/assets/1/1.jpeg",
     images: [
-      "/src/assets/1/1.jpeg",
+      "/egypt-real-estate/src/assets/1/1.jpeg",
       "/src/assets/1/2.jpeg",
       "/src/assets/1/3.jpeg",
       "/src/assets/1/4.jpeg",
