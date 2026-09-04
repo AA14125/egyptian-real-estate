@@ -1,0 +1,164 @@
+export const properties = [
+  {
+    id: 1,
+    title: {
+      en: "Luxury Apartment in Zamalek",
+      ar: "شقة فاخرة في الزمالك"
+    },
+    location: "Cairo",
+    type: "Apartment",
+    price: 8500000,
+    bedrooms: 3,
+    bathrooms: 2,
+    area: 250,
+    // Add coordinates
+    coordinates: {
+      lat: 30.0611,
+      lng: 31.2185
+    },
+    image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Stunning luxury apartment in the heart of Zamalek with Nile views.",
+      ar: "شقة فاخرة مذهلة في قلب الزمالك مع إطلالات على النيل."
+    },
+    amenities: ["WiFi", "Parking", "Elevator", "Security", "Air Conditioning", "Cable TV"]
+  },
+  {
+    id: 2,
+    title: {
+      en: "Sea View Villa in Alexandria",
+      ar: "فيلا مطلة على البحر في الإسكندرية"
+    },
+    location: "Alexandria",
+    type: "Villa",
+    price: 12500000,
+    bedrooms: 5,
+    bathrooms: 4,
+    area: 450,
+    coordinates: {
+      lat: 31.2001,
+      lng: 29.9187
+    },
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Magnificent sea view villa located in a prime area of Alexandria.",
+      ar: "فيلا رائعة مطلة على البحر تقع في منطقة رئيسية بالإسكندرية."
+    },
+    amenities: ["WiFi", "Parking", "Swimming Pool", "Garden", "Security", "Air Conditioning"]
+  },
+  {
+    id: 3,
+    title: {
+      en: "Modern Penthouse in New Cairo",
+      ar: "بنتهاوس عصري في القاهرة الجديدة"
+    },
+    location: "Cairo",
+    type: "Penthouse",
+    price: 15000000,
+    bedrooms: 4,
+    bathrooms: 3,
+    area: 350,
+    coordinates: {
+      lat: 30.0074,
+      lng: 31.4913
+    },
+    image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Exquisite penthouse with panoramic city views.",
+      ar: "بنتهاوس رائع مع إطلالات بانورامية على المدينة."
+    },
+    amenities: ["WiFi", "Parking", "Elevator", "Security", "Smart Home", "Gym"]
+  },
+  {
+    id: 4,
+    title: {
+      en: "Historic Apartment in Downtown Cairo",
+      ar: "شقة تاريخية في وسط القاهرة"
+    },
+    location: "Cairo",
+    type: "Apartment",
+    price: 4500000,
+    bedrooms: 2,
+    bathrooms: 1,
+    area: 180,
+    coordinates: {
+      lat: 30.0444,
+      lng: 31.2357
+    },
+    image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Charming historic apartment with beautiful architectural details.",
+      ar: "شقة تاريخية ساحرة بتفاصيل معمارية جميلة."
+    },
+    amenities: ["WiFi", "Elevator", "Security", "Air Conditioning"]
+  },
+  {
+    id: 5,
+    title: {
+      en: "Nile View Duplex in Maadi",
+      ar: "دوبلكس مطلة على النيل في المعادي"
+    },
+    location: "Cairo",
+    type: "Duplex",
+    price: 9800000,
+    bedrooms: 4,
+    bathrooms: 3,
+    area: 320,
+    coordinates: {
+      lat: 29.9601,
+      lng: 31.2512
+    },
+    image: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800&h=600&fit=crop",
+      "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Beautiful duplex apartment with stunning Nile views.",
+      ar: "شقة دوبلكس جميلة مع إطلالات نيلية مذهلة."
+    },
+    amenities: ["WiFi", "Parking", "Elevator", "Security", "Garden", "Air Conditioning"]
+  },
+  {
+    id: 6,
+    title: {
+      en: "Luxury Villa in Sharm El Sheikh",
+      ar: "فيلا فاخرة في شرم الشيخ"
+    },
+    location: "Sharm El Sheikh",
+    type: "Villa",
+    price: 18000000,
+    bedrooms: 6,
+    bathrooms: 5,
+    area: 600,
+    coordinates: {
+      lat: 27.9158,
+      lng: 34.3300
+    },
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=600&h=400&fit=crop",
+    images: [
+      "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&h=600&fit=crop"
+    ],
+    description: {
+      en: "Spectacular luxury villa with private pool and Red Sea views.",
+      ar: "فيلا فاخرة مذهلة مع مسبح خاص وإطلالات على البحر الأحمر."
+    },
+    amenities: ["WiFi", "Parking", "Swimming Pool", "Garden", "Security", "Gym", "Air Conditioning"]
+  }
+]
