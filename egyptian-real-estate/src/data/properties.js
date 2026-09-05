@@ -7,12 +7,14 @@ export const properties = [
     },
     location: "Giza",
     type: "Apartment",
-    listingType: "sale",  // "sale" or "rent"
+    listingType: "sale",
     price: 1500000,
-    pricePerMonth: 25000,  // For rent properties
     bedrooms: 2,
     bathrooms: 1,
     area: 80,
+    floorNumber: 3,
+    ownerPhone: "+20 111 234 5678",
+    ownerEmail: "owner1@egypthomes.com",
     coordinates: {
       lat: 29.880418,
       lng: 30.917496
@@ -30,10 +32,10 @@ export const properties = [
       "/images/properties/1/9.jpeg",
     ],
     description: {
-      en: "Luxury Apartment in Degla Palms Compound",
-      ar: "شقة فاخرة في دجلة بالمز"
+      en: "Luxury Apartment in Degla Palms Compound with modern amenities and beautiful views.",
+      ar: "شقة فاخرة في دجلة بالمز مع وسائل راحة حديثة وإطلالات جميلة."
     },
-    amenities: ["WiFi", "Parking", "Elevator", "Security", "Air Conditioning", "Cable TV"]
+    amenities: ["Internet", "Parking", "Security", "Cable TV"]
   },
   {
     id: 2,
@@ -48,6 +50,9 @@ export const properties = [
     bedrooms: 5,
     bathrooms: 4,
     area: 450,
+    floorNumber: 2,
+    ownerPhone: "+20 122 345 6789",
+    ownerEmail: "owner2@egypthomes.com",
     coordinates: {
       lat: 31.2001,
       lng: 29.9187
@@ -76,6 +81,9 @@ export const properties = [
     bedrooms: 4,
     bathrooms: 3,
     area: 350,
+    floorNumber: 12,
+    ownerPhone: "+20 133 456 7890",
+    ownerEmail: "owner3@egypthomes.com",
     coordinates: {
       lat: 30.0074,
       lng: 31.4913
@@ -104,6 +112,9 @@ export const properties = [
     bedrooms: 2,
     bathrooms: 1,
     area: 180,
+    floorNumber: 5,
+    ownerPhone: "+20 144 567 8901",
+    ownerEmail: "owner4@egypthomes.com",
     coordinates: {
       lat: 30.0444,
       lng: 31.2357
@@ -131,6 +142,9 @@ export const properties = [
     bedrooms: 4,
     bathrooms: 3,
     area: 320,
+    floorNumber: 8,
+    ownerPhone: "+20 155 678 9012",
+    ownerEmail: "owner5@egypthomes.com",
     coordinates: {
       lat: 29.9601,
       lng: 31.2512
@@ -159,6 +173,9 @@ export const properties = [
     bedrooms: 6,
     bathrooms: 5,
     area: 600,
+    floorNumber: 1,
+    ownerPhone: "+20 166 789 0123",
+    ownerEmail: "owner6@egypthomes.com",
     coordinates: {
       lat: 27.9158,
       lng: 34.3300
@@ -186,6 +203,9 @@ export const properties = [
     bedrooms: 3,
     bathrooms: 2,
     area: 200,
+    floorNumber: 2,
+    ownerPhone: "+20 177 890 1234",
+    ownerEmail: "owner7@egypthomes.com",
     coordinates: {
       lat: 29.9870,
       lng: 31.2118
@@ -213,6 +233,9 @@ export const properties = [
     bedrooms: 1,
     bathrooms: 1,
     area: 75,
+    floorNumber: 4,
+    ownerPhone: "+20 188 901 2345",
+    ownerEmail: "owner8@egypthomes.com",
     coordinates: {
       lat: 24.0889,
       lng: 32.8998

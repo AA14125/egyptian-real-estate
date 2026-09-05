@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaTag, FaKey } from 'react-icons/fa'
+import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaBuilding, FaLayerGroup } from 'react-icons/fa'
 import { properties } from '../data/properties'
 import ImageGallery from '../components/ImageGallery'
 import AmenitiesList from '../components/AmenitiesList'
@@ -11,8 +11,13 @@ import { translations } from '../data/translations'
 function PropertyDetail({ favorites, toggleFavorite }) {
   const { id } = useParams()
   const property = properties.find(p => p.id === Number(id))
+  const [showPhone, setShowPhone] = useState(false)
   const { language } = useLanguage()
   const t = translations[language]
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [id])
 
   if (!property) {
     return (
@@ -60,6 +65,9 @@ function PropertyDetail({ favorites, toggleFavorite }) {
     return `${property.price.toLocaleString()} EGP`
   }
 
+  const ownerPhone = property.ownerPhone || '+20 100 123 4567'
+  const ownerEmail = property.ownerEmail || 'owner@egypthomes.com'
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" dir={language === 'ar' ? 'rtl' : 'ltr'}>
       {/* Breadcrumb */}
@@ -72,14 +80,12 @@ function PropertyDetail({ favorites, toggleFavorite }) {
       </div>
 
       <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-        {/* Image Gallery */}
         <ImageGallery images={images} title={getTitle()} />
 
         <div className="p-6 md:p-8">
           {/* Title and Price Section */}
           <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-6">
             <div>
-              {/* Listing Type Badge */}
               <span className={`inline-block px-3 py-1 rounded-full text-sm font-semibold mb-2 ${
                 property.listingType === 'sale' 
                   ? 'bg-green-100 text-green-700' 
@@ -114,7 +120,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           </div>
 
-          {/* Key Details */}
+          {/* Key Details - Updated with Floor Number */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <div className="bg-amber-50 p-4 rounded-lg text-center">
               <FaBed className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
@@ -132,9 +138,13 @@ function PropertyDetail({ favorites, toggleFavorite }) {
               <p className="text-sm text-gray-600">{t.area}</p>
             </div>
             <div className="bg-amber-50 p-4 rounded-lg text-center">
-              <FaPhone className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
-              <p className="font-semibold text-gray-800">{language === 'ar' ? 'تواصل' : 'Contact'}</p>
-              <p className="text-sm text-gray-600">{language === 'ar' ? 'الوكيل' : 'Agent'}</p>
+              <FaLayerGroup className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
+              <p className="font-semibold text-gray-800">
+                {property.floorNumber || 'N/A'}
+              </p>
+              <p className="text-sm text-gray-600">
+                {language === 'ar' ? 'الطابق' : 'Floor'}
+              </p>
             </div>
           </div>
 
@@ -170,17 +180,42 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           )}
 
-          {/* Contact Agent */}
+          {/* Contact Owner Section */}
           <div className="bg-gradient-to-r from-amber-50 to-orange-50 rounded-lg p-6">
-            <h2 className="text-2xl font-semibold text-gray-800 mb-4">{t.contactAgent}</h2>
+            <h2 className="text-2xl font-semibold text-gray-800 mb-4">
+              {language === 'ar' ? 'تواصل مع المالك' : 'Contact Owner'}
+            </h2>
+            
             <div className="flex flex-col md:flex-row gap-4">
-              <button className="btn-primary flex items-center justify-center">
-                <FaPhone className="mr-2" /> {t.callAgent}
+              <button 
+                onClick={() => setShowPhone(!showPhone)}
+                className="btn-primary flex items-center justify-center"
+              >
+                <FaPhone className="mr-2" /> 
+                {showPhone ? (
+                  <span dir="ltr">{ownerPhone}</span>
+                ) : (
+                  <span>{language === 'ar' ? 'اتصل بالمالك' : 'Call Owner'}</span>
+                )}
               </button>
-              <button className="btn-secondary flex items-center justify-center">
-                <FaEnvelope className="mr-2" /> {t.sendEmail}
-              </button>
+              
+              <a 
+                href={`mailto:${ownerEmail}`}
+                className="btn-secondary flex items-center justify-center"
+              >
+                <FaEnvelope className="mr-2" /> 
+                {language === 'ar' ? 'أرسل بريداً إلكترونياً' : 'Send Email'}
+              </a>
             </div>
+
+            {showPhone && (
+              <div className="mt-4 pt-4 border-t border-amber-200">
+                <p className="text-sm text-gray-600 flex items-center">
+                  <FaPhone className="mr-2 text-amber-600" />
+                  <span dir="ltr">{ownerPhone}</span>
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </div>
