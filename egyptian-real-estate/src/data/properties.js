@@ -2,20 +2,20 @@ export const properties = [
   {
     id: 1,
     title: {
-      en: "Luxury Apartment in Zamalek",
-      ar: "شقة فاخرة في الزمالك"
+      en: "Luxury Apartment in Degla Palms Compound",
+      ar: "شقة فاخرة في دجلة بالمز"
     },
-    location: "Cairo",
+    location: "Giza",
     type: "Apartment",
     listingType: "sale",  // "sale" or "rent"
-    price: 8500000,
+    price: 1500000,
     pricePerMonth: 25000,  // For rent properties
     bedrooms: 3,
     bathrooms: 2,
     area: 250,
     coordinates: {
-      lat: 30.0611,
-      lng: 31.2185
+      lat: 29.880418,
+      lng: 30.917496
     },
     image: "/images/properties/1/1.jpeg",
     images: [
