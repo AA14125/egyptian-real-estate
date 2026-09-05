@@ -25,8 +25,8 @@ function Footer() {
             </div>
             <p className="text-gray-400 text-sm">
               {language === 'ar' 
-                ? 'شريكك الموثوق في العثور على العقار المثالي في مصر. مع أكثر من 15 عاماً من الخبرة في سوق العقارات.'
-                : 'Your trusted partner in finding the perfect property in Egypt. With over 15 years of experience in the real estate market.'}
+                ? 'شريكك الموثوق في العثور على العقار المثالي في مصر.'
+                : 'Your trusted partner in finding the perfect property in Egypt.'}
             </p>
           </div>
 
@@ -35,8 +35,7 @@ function Footer() {
             <ul className="space-y-2">
               <li><Link to="/" className="text-gray-400 hover:text-amber-500 transition-colors">{t.home}</Link></li>
               <li><Link to="/properties" className="text-gray-400 hover:text-amber-500 transition-colors">{t.properties}</Link></li>
-              <li><Link to="/about" className="text-gray-400 hover:text-amber-500 transition-colors">{t.about}</Link></li>
-              <li><Link to="/contact" className="text-gray-400 hover:text-amber-500 transition-colors">{t.contact}</Link></li>
+              <li><Link to="/favorites" className="text-gray-400 hover:text-amber-500 transition-colors">{t.favorites}</Link></li>
             </ul>
           </div>
 
@@ -44,15 +43,17 @@ function Footer() {
             <h4 className="font-semibold text-lg mb-4">{t.contactUs}</h4>
             <ul className="space-y-2 text-gray-400">
               <li className="flex items-center">
-                <FaPhone className="mr-2 text-amber-500" />
-                +20 100 123 4567
+                <FaPhone className="mr-2 text-amber-500 flex-shrink-0" />
+                {/* Wrap phone number in span with dir="ltr" */}
+                <span dir="ltr" className="inline-block">+20 100 123 4567</span>
               </li>
               <li className="flex items-center">
-                <FaEnvelope className="mr-2 text-amber-500" />
-                info@egypthomes.com
+                <FaEnvelope className="mr-2 text-amber-500 flex-shrink-0" />
+                {/* Email should also be LTR */}
+                <span dir="ltr" className="inline-block">info@egypthomes.com</span>
               </li>
               <li className="flex items-center">
-                <FaMapMarkerAlt className="mr-2 text-amber-500" />
+                <FaMapMarkerAlt className="mr-2 text-amber-500 flex-shrink-0" />
                 {language === 'ar' ? 'القاهرة، مصر' : 'Cairo, Egypt'}
               </li>
             </ul>

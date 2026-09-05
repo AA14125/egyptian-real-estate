@@ -10,9 +10,9 @@ export const properties = [
     listingType: "sale",  // "sale" or "rent"
     price: 1500000,
     pricePerMonth: 25000,  // For rent properties
-    bedrooms: 3,
-    bathrooms: 2,
-    area: 250,
+    bedrooms: 2,
+    bathrooms: 1,
+    area: 80,
     coordinates: {
       lat: 29.880418,
       lng: 30.917496
@@ -30,8 +30,8 @@ export const properties = [
       "/images/properties/1/9.jpeg",
     ],
     description: {
-      en: "Stunning luxury apartment in the heart of Zamalek with Nile views.",
-      ar: "شقة فاخرة مذهلة في قلب الزمالك مع إطلالات على النيل."
+      en: "Luxury Apartment in Degla Palms Compound",
+      ar: "شقة فاخرة في دجلة بالمز"
     },
     amenities: ["WiFi", "Parking", "Elevator", "Security", "Air Conditioning", "Cable TV"]
   },
