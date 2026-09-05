@@ -1,17 +1,15 @@
 import { useState } from 'react'
-import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { FaHome, FaBuilding, FaHeart, FaSearch, FaBars, FaTimes, FaLanguage, FaTag, FaKey } from 'react-icons/fa'
+import { Link, useLocation } from 'react-router-dom'
+import { FaHome, FaBuilding, FaHeart, FaBars, FaTimes, FaLanguage, FaTag, FaKey } from 'react-icons/fa'
 import { useLanguage } from '../context/LanguageContext'
 import { translations } from '../data/translations'
 
 function Navbar({ favoritesCount }) {
   const [isOpen, setIsOpen] = useState(false)
-  const navigate = useNavigate()
   const location = useLocation()
   const { language, toggleLanguage } = useLanguage()
   const t = translations[language]
 
-  // Check if we're on the home page
   const isHomePage = location.pathname === '/'
 
   return (
@@ -33,30 +31,20 @@ function Navbar({ favoritesCount }) {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-6">
-            {/* Only show Home link if NOT on home page */}
             {!isHomePage && (
               <Link to="/" className="text-white hover:text-amber-200 transition-colors flex items-center">
                 <FaHome className="mr-2" /> {t.home}
               </Link>
             )}
             
-            {/* For Sale Link */}
-            <Link 
-              to="/properties?listingType=sale" 
-              className="text-white hover:text-amber-200 transition-colors flex items-center"
-            >
+            <Link to="/properties?listingType=sale" className="text-white hover:text-amber-200 transition-colors flex items-center">
               <FaTag className="mr-2" /> {language === 'ar' ? 'للبيع' : 'For Sale'}
             </Link>
 
-            {/* For Rent Link */}
-            <Link 
-              to="/properties?listingType=rent" 
-              className="text-white hover:text-amber-200 transition-colors flex items-center"
-            >
+            <Link to="/properties?listingType=rent" className="text-white hover:text-amber-200 transition-colors flex items-center">
               <FaKey className="mr-2" /> {language === 'ar' ? 'للإيجار' : 'For Rent'}
             </Link>
 
-            {/* Favorites with Text */}
             <Link to="/favorites" className="text-white hover:text-amber-200 transition-colors relative flex items-center">
               <FaHeart className="text-xl mr-1" />
               <span className="hidden lg:inline">{t.favorites}</span>
@@ -67,11 +55,9 @@ function Navbar({ favoritesCount }) {
               )}
             </Link>
 
-            {/* Language Toggle Button */}
             <button
               onClick={toggleLanguage}
               className="bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2"
-              title={language === 'en' ? 'Switch to Arabic' : 'Switch to English'}
             >
               <FaLanguage className="text-xl" />
               <span>{language === 'en' ? 'عربي' : 'English'}</span>
@@ -81,7 +67,7 @@ function Navbar({ favoritesCount }) {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="md:hidden text-white focus:outlineline-none"
+            className="md:hidden text-white focus:outline-none"
           >
             {isOpen ? <FaTimes className="text-2xl" /> : <FaBars className="text-2xl" />}
           </button>
@@ -91,7 +77,6 @@ function Navbar({ favoritesCount }) {
         {isOpen && (
           <div className="md:hidden pb-4">
             <div className="flex flex-col space-y-3">
-              {/* Only show Home link if NOT on home page */}
               {!isHomePage && (
                 <Link to="/" className="text-white hover:text-amber-200 transition-colors flex items-center">
                   <FaHome className="mr-2" /> {t.home}

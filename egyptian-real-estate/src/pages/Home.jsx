@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { FaSearch, FaBuilding, FaHome, FaCity, FaLandmark, FaArrowRight, FaTag, FaKey } from 'react-icons/fa'
 import { MdLocationOn } from 'react-icons/md'
 import { properties } from '../data/properties'
@@ -7,6 +7,7 @@ import { useLanguage } from '../context/LanguageContext'
 import { translations } from '../data/translations'
 
 function Home() {
+  const navigate = useNavigate()
   const [searchParams, setSearchParams] = useState({
     location: '',
     propertyType: '',
@@ -25,7 +26,13 @@ function Home() {
     if (searchParams.propertyType) params.append('type', searchParams.propertyType)
     if (searchParams.minPrice) params.append('minPrice', searchParams.minPrice)
     if (searchParams.maxPrice) params.append('maxPrice', searchParams.maxPrice)
-    window.location.href = `/properties?${params.toString()}`
+    
+    const queryString = params.toString()
+    if (queryString) {
+      navigate(`/properties?${queryString}`)
+    } else {
+      navigate('/properties')
+    }
   }
 
   const getTitle = (property) => {
@@ -47,17 +54,6 @@ function Home() {
     return cityMap[city] || city
   }
 
-  const getTypeName = (type) => {
-    const typeMap = {
-      'Apartment': t.apartment,
-      'Villa': t.villa,
-      'Penthouse': t.penthouse,
-      'Duplex': t.duplex,
-      'Studio': t.studio
-    }
-    return typeMap[type] || type
-  }
-
   const getPriceDisplay = (property) => {
     if (property.listingType === 'rent') {
       return `${property.price.toLocaleString()} EGP / ${language === 'ar' ? 'شهرياً' : 'month'}`
@@ -67,7 +63,6 @@ function Home() {
 
   return (
     <div dir={language === 'ar' ? 'rtl' : 'ltr'}>
-      {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-amber-900 to-orange-800 text-white">
         <div className="absolute inset-0 bg-black/40"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
@@ -142,7 +137,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Featured Properties */}
       <section className="py-16 bg-gradient-to-b from-amber-50 to-orange-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -153,15 +147,12 @@ function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProperties.map(property => (
               <div key={property.id} className="card">
-                {/* Image with Sale/Rent Badge Only */}
                 <div className="relative">
                   <img 
                     src={property.image} 
                     alt={getTitle(property)}
                     className="w-full h-56 object-cover"
                   />
-                  
-                  {/* Listing Type Badge (Sale/Rent) */}
                   <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-sm font-semibold text-white flex items-center gap-1 ${
                     property.listingType === 'sale' 
                       ? 'bg-green-600' 
@@ -213,7 +204,6 @@ function Home() {
         </div>
       </section>
 
-      {/* Why Choose Us */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">

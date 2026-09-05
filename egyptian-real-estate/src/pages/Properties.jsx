@@ -22,19 +22,16 @@ function Properties({ favorites, toggleFavorite }) {
   const { language } = useLanguage()
   const t = translations[language]
 
-  // Sync filters with URL parameters
   useEffect(() => {
     const searchParams = new URLSearchParams(location.search)
     const listingType = searchParams.get('listingType') || 'all'
     const locationFilter = searchParams.get('location') || ''
-    const search = searchParams.get('search') || ''
     const type = searchParams.get('type') || ''
     
     const newFilters = {
       ...filters,
       listingType,
       location: locationFilter,
-      search,
       type
     }
     
@@ -46,33 +43,18 @@ function Properties({ favorites, toggleFavorite }) {
   const applyFilters = (filterValues) => {
     let result = [...properties]
 
-    // Filter by listing type
     if (filterValues.listingType && filterValues.listingType !== 'all') {
       result = result.filter(p => p.listingType === filterValues.listingType)
     }
 
-    // Search filter
-    if (filterValues.search) {
-      result = result.filter(p => {
-        const title = typeof p.title === 'object' ? p.title.en : p.title
-        const titleAr = typeof p.title === 'object' ? p.title.ar : p.title
-        return title.toLowerCase().includes(filterValues.search.toLowerCase()) ||
-          titleAr.toLowerCase().includes(filterValues.search.toLowerCase()) ||
-          p.location.toLowerCase().includes(filterValues.search.toLowerCase())
-      })
-    }
-
-    // Location filter
     if (filterValues.location) {
       result = result.filter(p => p.location === filterValues.location)
     }
 
-    // Type filter
     if (filterValues.type) {
       result = result.filter(p => p.type === filterValues.type)
     }
 
-    // Price filters
     if (filterValues.minPrice) {
       result = result.filter(p => p.price >= Number(filterValues.minPrice))
     }
@@ -80,7 +62,6 @@ function Properties({ favorites, toggleFavorite }) {
       result = result.filter(p => p.price <= Number(filterValues.maxPrice))
     }
 
-    // Sorting
     switch (filterValues.sortBy) {
       case 'price-low':
         result.sort((a, b) => a.price - b.price)
@@ -109,20 +90,11 @@ function Properties({ favorites, toggleFavorite }) {
     setFilters(newFilters)
     applyFilters(newFilters)
     
-    // Update URL
-    const searchParams = new URLSearchParams(location.search)
-    
     if (type === 'all') {
-      searchParams.delete('listingType')
+      navigate('/properties')
     } else {
-      searchParams.set('listingType', type)
+      navigate(`/properties?listingType=${type}`)
     }
-    
-    const queryString = searchParams.toString()
-    const newUrl = queryString ? `/properties?${queryString}` : '/properties'
-    
-    // Update URL without reloading
-    navigate(newUrl, { replace: true })
   }
 
   const resetFilters = () => {
@@ -136,9 +108,7 @@ function Properties({ favorites, toggleFavorite }) {
     }
     setFilters(defaultFilters)
     setFilteredProperties(properties)
-    
-    // Clear URL
-    navigate('/properties', { replace: true })
+    navigate('/properties')
   }
 
   const getTitle = (property) => {
@@ -185,7 +155,6 @@ function Properties({ favorites, toggleFavorite }) {
         <p className="text-gray-600">{t.findPerfectHome}</p>
       </div>
 
-      {/* Listing Type Toggle Buttons */}
       <div className="flex justify-center gap-4 mb-8">
         <button
           onClick={() => handleListingTypeChange('all')}
@@ -221,7 +190,6 @@ function Properties({ favorites, toggleFavorite }) {
         </button>
       </div>
 
-      {/* Filters Panel */}
       <div className="bg-white rounded-lg shadow-md p-6 mb-8">
         <button 
           onClick={() => setShowFilters(!showFilters)}
@@ -305,14 +273,10 @@ function Properties({ favorites, toggleFavorite }) {
         )}
       </div>
 
-      {/* Results Count */}
       <div className="mb-6">
-        <p className="text-gray-600">
-          {filteredProperties.length} {t.propertiesFound}
-        </p>
+        <p className="text-gray-600">{filteredProperties.length} {t.propertiesFound}</p>
       </div>
 
-      {/* Properties Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProperties.map(property => (
           <div key={property.id} className="card relative">
@@ -332,10 +296,10 @@ function Properties({ favorites, toggleFavorite }) {
                 alt={getTitle(property)}
                 className="w-full h-56 object-cover"
               />
-              <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-sm font-semibold ${
+              <span className={`absolute top-4 left-4 px-3 py-1 rounded-full text-sm font-semibold text-white ${
                 property.listingType === 'sale' 
-                  ? 'bg-green-600 text-white' 
-                  : 'bg-blue-600 text-white'
+                  ? 'bg-green-600' 
+                  : 'bg-blue-600'
               }`}>
                 {property.listingType === 'sale' 
                   ? (language === 'ar' ? 'للبيع' : 'For Sale')
