@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaBuilding, FaLayerGroup } from 'react-icons/fa'
+import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaLayerGroup, FaWhatsapp, FaTimes } from 'react-icons/fa'
 import { properties } from '../data/properties'
 import ImageGallery from '../components/ImageGallery'
 import AmenitiesList from '../components/AmenitiesList'
@@ -12,6 +12,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
   const { id } = useParams()
   const property = properties.find(p => p.id === Number(id))
   const [showPhone, setShowPhone] = useState(false)
+  const [showEmail, setShowEmail] = useState(false)
   const { language } = useLanguage()
   const t = translations[language]
 
@@ -67,6 +68,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
 
   const ownerPhone = property.ownerPhone || '+20 100 123 4567'
   const ownerEmail = property.ownerEmail || 'owner@egypthomes.com'
+  const hasWhatsApp = property.hasWhatsApp !== undefined ? property.hasWhatsApp : true
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" dir={language === 'ar' ? 'rtl' : 'ltr'}>
@@ -120,7 +122,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           </div>
 
-          {/* Key Details - Updated with Floor Number */}
+          {/* Key Details */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
             <div className="bg-amber-50 p-4 rounded-lg text-center">
               <FaBed className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
@@ -187,6 +189,7 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </h2>
             
             <div className="flex flex-col md:flex-row gap-4">
+              {/* Call Owner Button */}
               <button 
                 onClick={() => setShowPhone(!showPhone)}
                 className="btn-primary flex items-center justify-center"
@@ -199,21 +202,57 @@ function PropertyDetail({ favorites, toggleFavorite }) {
                 )}
               </button>
               
-              <a 
-                href={`mailto:${ownerEmail}`}
+              {/* Show Email Button */}
+              <button 
+                onClick={() => setShowEmail(!showEmail)}
                 className="btn-secondary flex items-center justify-center"
               >
                 <FaEnvelope className="mr-2" /> 
-                {language === 'ar' ? 'أرسل بريداً إلكترونياً' : 'Send Email'}
-              </a>
+                {showEmail ? (
+                  <span dir="ltr">{ownerEmail}</span>
+                ) : (
+                  <span>{language === 'ar' ? 'عرض البريد الإلكتروني' : 'Show Email'}</span>
+                )}
+              </button>
             </div>
 
-            {showPhone && (
-              <div className="mt-4 pt-4 border-t border-amber-200">
-                <p className="text-sm text-gray-600 flex items-center">
-                  <FaPhone className="mr-2 text-amber-600" />
-                  <span dir="ltr">{ownerPhone}</span>
-                </p>
+            {/* Contact Info Display */}
+            {(showPhone || showEmail) && (
+              <div className="mt-4 pt-4 border-t border-amber-200 space-y-3">
+                {showPhone && (
+                  <div className="flex flex-col gap-2">
+                    <p className="text-sm text-gray-600 flex items-center">
+                      <FaPhone className="mr-2 text-amber-600" />
+                      <span dir="ltr">{ownerPhone}</span>
+                    </p>
+                    
+                    {/* WhatsApp Status */}
+                    <p className="text-sm flex items-center">
+                      {hasWhatsApp ? (
+                        <>
+                          <FaWhatsapp className="mr-2 text-green-600 text-lg" />
+                          <span className="text-green-700 font-medium">
+                            {language === 'ar' ? 'متاح على واتساب' : 'Available on WhatsApp'}
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <FaTimes className="mr-2 text-red-500 text-lg" />
+                          <span className="text-red-600 font-medium">
+                            {language === 'ar' ? 'غير متاح على واتساب' : 'Not available on WhatsApp'}
+                          </span>
+                        </>
+                      )}
+                    </p>
+                  </div>
+                )}
+                
+                {showEmail && (
+                  <p className="text-sm text-gray-600 flex items-center">
+                    <FaEnvelope className="mr-2 text-amber-600" />
+                    <span dir="ltr">{ownerEmail}</span>
+                  </p>
+                )}
               </div>
             )}
           </div>

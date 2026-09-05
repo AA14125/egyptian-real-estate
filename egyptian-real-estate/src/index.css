@@ -53,3 +53,154 @@
   background: transparent;
   border: none;
 }
+
+/* ============================================
+   RTL ICON SPACING - Subtle Spacing for Arabic
+   ============================================ */
+
+/* Ensure icons don't shrink */
+svg {
+  flex-shrink: 0;
+}
+
+/* Slightly increase spacing between icons and text in RTL */
+[dir="rtl"] svg + span,
+[dir="rtl"] svg + div,
+[dir="rtl"] svg + p,
+[dir="rtl"] svg + a,
+[dir="rtl"] span + svg,
+[dir="rtl"] div + svg,
+[dir="rtl"] p + svg,
+[dir="rtl"] a + svg {
+  margin-right: 6px !important;
+  margin-left: 0 !important;
+}
+
+/* Override existing margin classes with subtle spacing in RTL */
+[dir="rtl"] .mr-1 {
+  margin-right: 0 !important;
+  margin-left: 4px !important;
+}
+
+[dir="rtl"] .mr-2 {
+  margin-right: 0 !important;
+  margin-left: 6px !important;
+}
+
+[dir="rtl"] .mr-3 {
+  margin-right: 0 !important;
+  margin-left: 8px !important;
+}
+
+[dir="rtl"] .mr-4 {
+  margin-right: 0 !important;
+  margin-left: 10px !important;
+}
+
+/* Slightly increase gap in flex containers in RTL */
+[dir="rtl"] .gap-1 {
+  gap: 4px !important;
+}
+
+[dir="rtl"] .gap-2 {
+  gap: 6px !important;
+}
+
+[dir="rtl"] .gap-3 {
+  gap: 8px !important;
+}
+
+[dir="rtl"] .gap-4 {
+  gap: 10px !important;
+}
+
+/* Fix for space-x classes with subtle spacing in RTL */
+[dir="rtl"] .space-x-2 > * + * {
+  margin-left: 0 !important;
+  margin-right: 6px !important;
+}
+
+[dir="rtl"] .space-x-4 > * + * {
+  margin-left: 0 !important;
+  margin-right: 8px !important;
+}
+
+[dir="rtl"] .space-x-6 > * + * {
+  margin-left: 0 !important;
+  margin-right: 10px !important;
+}
+
+[dir="rtl"] .space-x-8 > * + * {
+  margin-left: 0 !important;
+  margin-right: 12px !important;
+}
+
+/* Fix for buttons and links */
+[dir="rtl"] button.flex svg + span,
+[dir="rtl"] a.flex svg + span {
+  margin-right: 5px !important;
+  margin-left: 0 !important;
+}
+
+/* Fix for list items */
+[dir="rtl"] li.flex svg + span,
+[dir="rtl"] li.flex svg + div,
+[dir="rtl"] li.flex svg + a {
+  margin-right: 6px !important;
+  margin-left: 0 !important;
+}
+
+/* Fix for navbar icons */
+[dir="rtl"] nav .flex.items-center svg {
+  margin-left: 5px !important;
+  margin-right: 0 !important;
+}
+
+/* Fix for footer icons */
+[dir="rtl"] footer .flex.items-center svg {
+  margin-left: 6px !important;
+  margin-right: 0 !important;
+}
+
+/* Fix for property card icons */
+[dir="rtl"] .card .flex.items-center svg {
+  margin-left: 5px !important;
+  margin-right: 0 !important;
+}
+
+/* Fix for amenity icons */
+[dir="rtl"] .grid .flex.items-center svg {
+  margin-left: 6px !important;
+  margin-right: 0 !important;
+}
+
+/* Fix for contact section icons */
+[dir="rtl"] .bg-gradient-to-r .flex.items-center svg {
+  margin-left: 6px !important;
+  margin-right: 0 !important;
+}
+
+/* Ensure proper RTL text alignment */
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* RTL positioning fixes */
+[dir="rtl"] .left-4 {
+  left: auto;
+  right: 1rem;
+}
+
+[dir="rtl"] .right-4 {
+  right: auto;
+  left: 1rem;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
