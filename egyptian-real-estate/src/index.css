@@ -204,3 +204,24 @@ svg {
 html {
   scroll-behavior: smooth;
 }
+
+/* Line clamp for titles */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Fixed heights for card alignment */
+.min-h-\[2\.5rem\] {
+  min-height: 2.5rem;
+}
+
+.min-h-\[3\.5rem\] {
+  min-height: 3.5rem;
+}
+
+.min-h-\[1\.5rem\] {
+  min-height: 1.5rem;
+}

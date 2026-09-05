@@ -63,6 +63,7 @@ function Home() {
 
   return (
     <div dir={language === 'ar' ? 'rtl' : 'ltr'}>
+      {/* Hero Section */}
       <section className="relative bg-gradient-to-r from-amber-900 to-orange-800 text-white">
         <div className="absolute inset-0 bg-black/40"></div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
@@ -137,6 +138,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Featured Properties */}
       <section className="py-16 bg-gradient-to-b from-amber-50 to-orange-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -146,7 +148,7 @@ function Home() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredProperties.map(property => (
-              <div key={property.id} className="card">
+              <div key={property.id} className="card flex flex-col">
                 <div className="relative">
                   <img 
                     src={property.image} 
@@ -172,23 +174,25 @@ function Home() {
                   </span>
                 </div>
                 
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex items-center justify-between mb-3 min-h-[2.5rem]">
                     <span className="text-2xl font-bold text-amber-600">
                       {getPriceDisplay(property)}
                     </span>
                   </div>
-                  <h3 className="text-xl font-semibold text-gray-800 mb-2">{getTitle(property)}</h3>
-                  <p className="text-gray-600 mb-4 flex items-center">
-                    <MdLocationOn className="mr-1 text-red-500" />
+                  <h3 className="text-xl font-semibold text-gray-800 mb-2 line-clamp-2 min-h-[3.5rem]">
+                    {getTitle(property)}
+                  </h3>
+                  <p className="text-gray-600 mb-4 flex items-center text-sm min-h-[1.5rem]">
+                    <MdLocationOn className="mr-1 text-red-500 flex-shrink-0" />
                     {getCityName(property.location)}
                   </p>
-                  <div className="flex justify-between text-sm text-gray-500 mb-4">
+                  <div className="flex justify-between text-sm text-gray-500 mb-4 pb-4 border-b border-gray-100">
                     <span>{property.bedrooms} {t.bedrooms}</span>
                     <span>{property.bathrooms} {t.bathrooms}</span>
                     <span>{property.area} m²</span>
                   </div>
-                  <Link to={`/property/${property.id}`} className="btn-secondary w-full block text-center">
+                  <Link to={`/property/${property.id}`} className="btn-secondary w-full block text-center mt-auto">
                     {t.viewDetails} <FaArrowRight className="inline ml-2" />
                   </Link>
                 </div>
@@ -204,6 +208,7 @@ function Home() {
         </div>
       </section>
 
+      {/* Why Choose Us */}
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">

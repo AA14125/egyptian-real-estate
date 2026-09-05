@@ -66,27 +66,37 @@ function PropertyDetail({ favorites, toggleFavorite }) {
     return `${property.price.toLocaleString()} EGP`
   }
 
-  const getFinishingTypeLabel = (type) => {
-    const labels = {
-      'finished': { en: 'Finished', ar: 'متشطبة' },
-      'semi-finished': { en: 'Semi-finished', ar: 'نصف تشطيب' },
-      'unfinished': { en: 'Unfinished', ar: 'غير متشطبة' }
+  // Translate finishingType
+  const getFinishing = () => {
+    if (!property.finishingType) return null
+    
+    const finishingTranslations = {
+      'finished': { en: 'Finished', ar: 'مشطبة' },
+      'semi-finished': { en: 'Semi-Finished', ar: 'نصف تشطيب' },
+      'unfinished': { en: 'Unfinished', ar: 'على الطوب' }
     }
-    return labels[type] ? labels[type][language] : type
+    
+    const translation = finishingTranslations[property.finishingType]
+    return translation ? translation[language] : property.finishingType
   }
 
-  const getFurnishingStatusLabel = (status) => {
-    const labels = {
+  // Translate furnishingStatus
+  const getFurnishing = () => {
+    if (!property.furnishingStatus) return null
+    
+    const furnishingTranslations = {
       'furnished': { en: 'Furnished', ar: 'مفروشة' },
-      'unfurnished': { en: 'Unfurnished', ar: 'غير مفروشة' },
-      'semi-furnished': { en: 'Semi-furnished', ar: 'نصف مفروشة' }
+      'semi-furnished': { en: 'Semi-Furnished', ar: 'نصف مفروشة' },
+      'unfurnished': { en: 'Unfurnished', ar: 'غير مفروشة' }
     }
-    return labels[status] ? labels[status][language] : status
+    
+    const translation = furnishingTranslations[property.furnishingStatus]
+    return translation ? translation[language] : property.furnishingStatus
   }
 
   const ownerPhone = property.ownerPhone || '+20 100 123 4567'
   const ownerEmail = property.ownerEmail || 'owner@egypthomes.com'
-  const hasWhatsApp = property.hasWhatsApp !== undefined ? property.hasWhatsApp : false
+  const hasWhatsApp = property.hasWhatsApp !== undefined ? property.hasWhatsApp : true
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" dir={language === 'ar' ? 'rtl' : 'ltr'}>
@@ -140,8 +150,8 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           </div>
 
-          {/* Key Details Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
+          {/* Key Details */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
             <div className="bg-amber-50 p-4 rounded-lg text-center">
               <FaBed className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
               <p className="font-semibold text-gray-800">{property.bedrooms}</p>
@@ -166,26 +176,22 @@ function PropertyDetail({ favorites, toggleFavorite }) {
                 {language === 'ar' ? 'الطابق' : 'Floor'}
               </p>
             </div>
-            
-            {/* Show Finishing Type only for Sale properties */}
-            {property.listingType === 'sale' && (
+            {getFinishing() && (
               <div className="bg-amber-50 p-4 rounded-lg text-center">
                 <FaPaintRoller className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
-                <p className="font-semibold text-gray-800">
-                  {getFinishingTypeLabel(property.finishingType) || 'N/A'}
+                <p className="font-semibold text-gray-800 text-sm">
+                  {getFinishing()}
                 </p>
                 <p className="text-sm text-gray-600">
                   {language === 'ar' ? 'التشطيب' : 'Finishing'}
                 </p>
               </div>
             )}
-            
-            {/* Show Furnishing Status only for Rent properties */}
-            {property.listingType === 'rent' && (
+            {getFurnishing() && (
               <div className="bg-amber-50 p-4 rounded-lg text-center">
                 <FaCouch className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
-                <p className="font-semibold text-gray-800">
-                  {getFurnishingStatusLabel(property.furnishingStatus) || 'N/A'}
+                <p className="font-semibold text-gray-800 text-sm">
+                  {getFurnishing()}
                 </p>
                 <p className="text-sm text-gray-600">
                   {language === 'ar' ? 'الفرش' : 'Furnishing'}

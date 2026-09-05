@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { FaHeart, FaRegHeart, FaFilter, FaTag, FaKey } from 'react-icons/fa'
+import { FaHeart, FaRegHeart, FaFilter, FaTag, FaKey, FaBed, FaBath, FaRuler } from 'react-icons/fa'
 import { MdLocationOn } from 'react-icons/md'
 import { properties } from '../data/properties'
 import { useLanguage } from '../context/LanguageContext'
@@ -14,9 +14,7 @@ function Properties({ favorites, toggleFavorite }) {
     minPrice: '',
     maxPrice: '',
     sortBy: 'newest',
-    listingType: 'all',
-    finishingType: '', // Add this
-    furnishingStatus: '' // Add this
+    listingType: 'all'
   })
   const [showFilters, setShowFilters] = useState(false)
   const location = useLocation()
@@ -29,16 +27,12 @@ function Properties({ favorites, toggleFavorite }) {
     const listingType = searchParams.get('listingType') || 'all'
     const locationFilter = searchParams.get('location') || ''
     const type = searchParams.get('type') || ''
-    const finishingType = searchParams.get('finishingType') || ''
-    const furnishingStatus = searchParams.get('furnishingStatus') || ''
     
     const newFilters = {
       ...filters,
       listingType,
       location: locationFilter,
-      type,
-      finishingType,
-      furnishingStatus
+      type
     }
     
     setFilters(newFilters)
@@ -59,16 +53,6 @@ function Properties({ favorites, toggleFavorite }) {
 
     if (filterValues.type) {
       result = result.filter(p => p.type === filterValues.type)
-    }
-
-    // Filter by finishing type
-    if (filterValues.finishingType) {
-      result = result.filter(p => p.finishingType === filterValues.finishingType)
-    }
-
-    // Filter by furnishing status
-    if (filterValues.furnishingStatus) {
-      result = result.filter(p => p.furnishingStatus === filterValues.furnishingStatus)
     }
 
     if (filterValues.minPrice) {
@@ -120,9 +104,7 @@ function Properties({ favorites, toggleFavorite }) {
       minPrice: '',
       maxPrice: '',
       sortBy: 'newest',
-      listingType: 'all',
-      finishingType: '',
-      furnishingStatus: ''
+      listingType: 'all'
     }
     setFilters(defaultFilters)
     setFilteredProperties(properties)
@@ -164,24 +146,6 @@ function Properties({ favorites, toggleFavorite }) {
       return `${property.price.toLocaleString()} EGP / ${language === 'ar' ? 'شهرياً' : 'month'}`
     }
     return `${property.price.toLocaleString()} EGP`
-  }
-
-  const getFinishingTypeLabel = (type) => {
-    const labels = {
-      'finished': { en: 'Finished', ar: 'متشطبة' },
-      'semi-finished': { en: 'Semi-finished', ar: 'نصف تشطيب' },
-      'unfinished': { en: 'Unfinished', ar: 'غير متشطبة' }
-    }
-    return labels[type] ? labels[type][language] : type
-  }
-
-  const getFurnishingStatusLabel = (status) => {
-    const labels = {
-      'furnished': { en: 'Furnished', ar: 'مفروشة' },
-      'unfurnished': { en: 'Unfurnished', ar: 'غير مفروشة' },
-      'semi-furnished': { en: 'Semi-furnished', ar: 'نصف مفروشة' }
-    }
-    return labels[status] ? labels[status][language] : status
   }
 
   return (
@@ -235,7 +199,7 @@ function Properties({ favorites, toggleFavorite }) {
         </button>
 
         {showFilters && (
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
             <div>
               <label className="block text-sm mb-2 text-gray-700">{t.location}</label>
               <select 
@@ -268,36 +232,6 @@ function Properties({ favorites, toggleFavorite }) {
               </select>
             </div>
             <div>
-              <label className="block text-sm mb-2 text-gray-700">
-                {language === 'ar' ? 'نوع التشطيب' : 'Finishing Type'}
-              </label>
-              <select 
-                className="input-field"
-                value={filters.finishingType}
-                onChange={(e) => handleFilterChange('finishingType', e.target.value)}
-              >
-                <option value="">{language === 'ar' ? 'الكل' : 'All'}</option>
-                <option value="finished">{language === 'ar' ? 'متشطبة' : 'Finished'}</option>
-                <option value="semi-finished">{language === 'ar' ? 'نصف تشطيب' : 'Semi-finished'}</option>
-                <option value="unfinished">{language === 'ar' ? 'غير متشطبة' : 'Unfinished'}</option>
-              </select>
-            </div>
-            <div>
-              <label className="block text-sm mb-2 text-gray-700">
-                {language === 'ar' ? 'الفرش' : 'Furnishing'}
-              </label>
-              <select 
-                className="input-field"
-                value={filters.furnishingStatus}
-                onChange={(e) => handleFilterChange('furnishingStatus', e.target.value)}
-              >
-                <option value="">{language === 'ar' ? 'الكل' : 'All'}</option>
-                <option value="furnished">{language === 'ar' ? 'مفروشة' : 'Furnished'}</option>
-                <option value="unfurnished">{language === 'ar' ? 'غير مفروشة' : 'Unfurnished'}</option>
-                <option value="semi-furnished">{language === 'ar' ? 'نصف مفروشة' : 'Semi-furnished'}</option>
-              </select>
-            </div>
-            <div>
               <label className="block text-sm mb-2 text-gray-700">{t.minPrice}</label>
               <input 
                 type="number" 
@@ -317,7 +251,20 @@ function Properties({ favorites, toggleFavorite }) {
                 onChange={(e) => handleFilterChange('maxPrice', e.target.value)}
               />
             </div>
-            <div className="md:col-span-2 lg:col-span-5">
+            <div>
+              <label className="block text-sm mb-2 text-gray-700">{language === 'ar' ? 'ترتيب حسب' : 'Sort By'}</label>
+              <select 
+                className="input-field"
+                value={filters.sortBy}
+                onChange={(e) => handleFilterChange('sortBy', e.target.value)}
+              >
+                <option value="newest">{language === 'ar' ? 'الأحدث' : 'Newest'}</option>
+                <option value="price-low">{language === 'ar' ? 'السعر: من الأقل للأعلى' : 'Price: Low to High'}</option>
+                <option value="price-high">{language === 'ar' ? 'السعر: من الأعلى للأقل' : 'Price: High to Low'}</option>
+                <option value="area">{language === 'ar' ? 'أكبر مساحة' : 'Largest Area'}</option>
+              </select>
+            </div>
+            <div className="md:col-span-5">
               <button onClick={resetFilters} className="btn-secondary">
                 {t.resetFilters}
               </button>
@@ -332,7 +279,7 @@ function Properties({ favorites, toggleFavorite }) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {filteredProperties.map(property => (
-          <div key={property.id} className="card relative">
+          <div key={property.id} className="card relative flex flex-col">
             <button
               onClick={() => toggleFavorite(property.id)}
               className="absolute top-4 right-4 z-10 bg-white p-2 rounded-full shadow-lg hover:scale-110 transition-transform"
@@ -360,8 +307,8 @@ function Properties({ favorites, toggleFavorite }) {
                 }
               </span>
             </div>
-            <div className="p-6">
-              <div className="flex items-center justify-between mb-3">
+            <div className="p-6 flex flex-col flex-grow">
+              <div className="flex items-center justify-between mb-3 min-h-[2.5rem]">
                 <span className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-sm font-semibold">
                   {getTypeName(property.type)}
                 </span>
@@ -369,17 +316,25 @@ function Properties({ favorites, toggleFavorite }) {
                   {getPriceDisplay(property)}
                 </span>
               </div>
-              <h3 className="text-xl font-semibold text-gray-800 mb-2">{getTitle(property)}</h3>
-              <p className="text-gray-600 mb-4 flex items-center">
-                <MdLocationOn className="mr-1 text-red-500" />
+              <h3 className="text-xl font-semibold text-gray-800 mb-2 line-clamp-2 min-h-[3.5rem]">
+                {getTitle(property)}
+              </h3>
+              <p className="text-gray-600 mb-4 flex items-center text-sm min-h-[1.5rem]">
+                <MdLocationOn className="mr-1 text-red-500 flex-shrink-0" />
                 {getCityName(property.location)}
               </p>
-              <div className="flex justify-between text-sm text-gray-500 mb-4">
-                <span>{property.bedrooms} {t.bedrooms}</span>
-                <span>{property.bathrooms} {t.bathrooms}</span>
-                <span>{property.area} m²</span>
+              <div className="flex justify-between text-sm text-gray-500 mb-4 pb-4 border-b border-gray-100">
+                <span className="flex items-center">
+                  <FaBed className="mr-1 text-amber-600" /> {property.bedrooms} {t.bedrooms}
+                </span>
+                <span className="flex items-center">
+                  <FaBath className="mr-1 text-amber-600" /> {property.bathrooms} {t.bathrooms}
+                </span>
+                <span className="flex items-center">
+                  <FaRuler className="mr-1 text-amber-600" /> {property.area} m²
+                </span>
               </div>
-              <Link to={`/property/${property.id}`} className="btn-primary w-full block text-center">
+              <Link to={`/property/${property.id}`} className="btn-primary w-full block text-center mt-auto">
                 {t.viewDetails}
               </Link>
             </div>
