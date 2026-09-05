@@ -1,13 +1,11 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
 import Properties from './pages/Properties'
 import PropertyDetail from './pages/PropertyDetail'
-import About from './pages/About'
-import Contact from './pages/Contact'
 import Favorites from './pages/Favorites'
 
 function App() {
@@ -30,17 +28,39 @@ function App() {
 
   return (
     <LanguageProvider>
-      <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Router>
         <div className="min-h-screen bg-gradient-to-b from-amber-50 to-orange-50 flex flex-col">
           <Navbar favoritesCount={favorites.length} />
           <main className="flex-grow">
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/properties" element={<Properties favorites={favorites} toggleFavorite={toggleFavorite} />} />
-              <Route path="/property/:id" element={<PropertyDetail favorites={favorites} toggleFavorite={toggleFavorite} />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              <Route path="/favorites" element={<Favorites favorites={favorites} toggleFavorite={toggleFavorite} />} />
+              <Route 
+                path="/properties" 
+                element={
+                  <Properties 
+                    favorites={favorites} 
+                    toggleFavorite={toggleFavorite} 
+                  />
+                } 
+              />
+              <Route 
+                path="/property/:id" 
+                element={
+                  <PropertyDetail 
+                    favorites={favorites} 
+                    toggleFavorite={toggleFavorite} 
+                  />
+                } 
+              />
+              <Route 
+                path="/favorites" 
+                element={
+                  <Favorites 
+                    favorites={favorites} 
+                    toggleFavorite={toggleFavorite} 
+                  />
+                } 
+              />
             </Routes>
           </main>
           <Footer />
