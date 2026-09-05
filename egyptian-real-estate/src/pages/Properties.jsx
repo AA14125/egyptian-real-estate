@@ -14,7 +14,9 @@ function Properties({ favorites, toggleFavorite }) {
     minPrice: '',
     maxPrice: '',
     sortBy: 'newest',
-    listingType: 'all'
+    listingType: 'all',
+    finishingType: '', // Add this
+    furnishingStatus: '' // Add this
   })
   const [showFilters, setShowFilters] = useState(false)
   const location = useLocation()
@@ -27,12 +29,16 @@ function Properties({ favorites, toggleFavorite }) {
     const listingType = searchParams.get('listingType') || 'all'
     const locationFilter = searchParams.get('location') || ''
     const type = searchParams.get('type') || ''
+    const finishingType = searchParams.get('finishingType') || ''
+    const furnishingStatus = searchParams.get('furnishingStatus') || ''
     
     const newFilters = {
       ...filters,
       listingType,
       location: locationFilter,
-      type
+      type,
+      finishingType,
+      furnishingStatus
     }
     
     setFilters(newFilters)
@@ -53,6 +59,16 @@ function Properties({ favorites, toggleFavorite }) {
 
     if (filterValues.type) {
       result = result.filter(p => p.type === filterValues.type)
+    }
+
+    // Filter by finishing type
+    if (filterValues.finishingType) {
+      result = result.filter(p => p.finishingType === filterValues.finishingType)
+    }
+
+    // Filter by furnishing status
+    if (filterValues.furnishingStatus) {
+      result = result.filter(p => p.furnishingStatus === filterValues.furnishingStatus)
     }
 
     if (filterValues.minPrice) {
@@ -104,7 +120,9 @@ function Properties({ favorites, toggleFavorite }) {
       minPrice: '',
       maxPrice: '',
       sortBy: 'newest',
-      listingType: 'all'
+      listingType: 'all',
+      finishingType: '',
+      furnishingStatus: ''
     }
     setFilters(defaultFilters)
     setFilteredProperties(properties)
@@ -146,6 +164,24 @@ function Properties({ favorites, toggleFavorite }) {
       return `${property.price.toLocaleString()} EGP / ${language === 'ar' ? 'شهرياً' : 'month'}`
     }
     return `${property.price.toLocaleString()} EGP`
+  }
+
+  const getFinishingTypeLabel = (type) => {
+    const labels = {
+      'finished': { en: 'Finished', ar: 'متشطبة' },
+      'semi-finished': { en: 'Semi-finished', ar: 'نصف تشطيب' },
+      'unfinished': { en: 'Unfinished', ar: 'غير متشطبة' }
+    }
+    return labels[type] ? labels[type][language] : type
+  }
+
+  const getFurnishingStatusLabel = (status) => {
+    const labels = {
+      'furnished': { en: 'Furnished', ar: 'مفروشة' },
+      'unfurnished': { en: 'Unfurnished', ar: 'غير مفروشة' },
+      'semi-furnished': { en: 'Semi-furnished', ar: 'نصف مفروشة' }
+    }
+    return labels[status] ? labels[status][language] : status
   }
 
   return (
@@ -199,7 +235,7 @@ function Properties({ favorites, toggleFavorite }) {
         </button>
 
         {showFilters && (
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
             <div>
               <label className="block text-sm mb-2 text-gray-700">{t.location}</label>
               <select 
@@ -232,6 +268,36 @@ function Properties({ favorites, toggleFavorite }) {
               </select>
             </div>
             <div>
+              <label className="block text-sm mb-2 text-gray-700">
+                {language === 'ar' ? 'نوع التشطيب' : 'Finishing Type'}
+              </label>
+              <select 
+                className="input-field"
+                value={filters.finishingType}
+                onChange={(e) => handleFilterChange('finishingType', e.target.value)}
+              >
+                <option value="">{language === 'ar' ? 'الكل' : 'All'}</option>
+                <option value="finished">{language === 'ar' ? 'متشطبة' : 'Finished'}</option>
+                <option value="semi-finished">{language === 'ar' ? 'نصف تشطيب' : 'Semi-finished'}</option>
+                <option value="unfinished">{language === 'ar' ? 'غير متشطبة' : 'Unfinished'}</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm mb-2 text-gray-700">
+                {language === 'ar' ? 'الفرش' : 'Furnishing'}
+              </label>
+              <select 
+                className="input-field"
+                value={filters.furnishingStatus}
+                onChange={(e) => handleFilterChange('furnishingStatus', e.target.value)}
+              >
+                <option value="">{language === 'ar' ? 'الكل' : 'All'}</option>
+                <option value="furnished">{language === 'ar' ? 'مفروشة' : 'Furnished'}</option>
+                <option value="unfurnished">{language === 'ar' ? 'غير مفروشة' : 'Unfurnished'}</option>
+                <option value="semi-furnished">{language === 'ar' ? 'نصف مفروشة' : 'Semi-furnished'}</option>
+              </select>
+            </div>
+            <div>
               <label className="block text-sm mb-2 text-gray-700">{t.minPrice}</label>
               <input 
                 type="number" 
@@ -251,20 +317,7 @@ function Properties({ favorites, toggleFavorite }) {
                 onChange={(e) => handleFilterChange('maxPrice', e.target.value)}
               />
             </div>
-            <div>
-              <label className="block text-sm mb-2 text-gray-700">{language === 'ar' ? 'ترتيب حسب' : 'Sort By'}</label>
-              <select 
-                className="input-field"
-                value={filters.sortBy}
-                onChange={(e) => handleFilterChange('sortBy', e.target.value)}
-              >
-                <option value="newest">{language === 'ar' ? 'الأحدث' : 'Newest'}</option>
-                <option value="price-low">{language === 'ar' ? 'السعر: من الأقل للأعلى' : 'Price: Low to High'}</option>
-                <option value="price-high">{language === 'ar' ? 'السعر: من الأعلى للأقل' : 'Price: High to Low'}</option>
-                <option value="area">{language === 'ar' ? 'أكبر مساحة' : 'Largest Area'}</option>
-              </select>
-            </div>
-            <div className="md:col-span-5">
+            <div className="md:col-span-2 lg:col-span-5">
               <button onClick={resetFilters} className="btn-secondary">
                 {t.resetFilters}
               </button>

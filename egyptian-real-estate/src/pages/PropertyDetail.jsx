@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaLayerGroup, FaWhatsapp, FaTimes } from 'react-icons/fa'
+import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaLayerGroup, FaWhatsapp, FaTimes, FaBuilding, FaHome, FaPaintRoller, FaCouch } from 'react-icons/fa'
 import { properties } from '../data/properties'
 import ImageGallery from '../components/ImageGallery'
 import AmenitiesList from '../components/AmenitiesList'
@@ -66,9 +66,27 @@ function PropertyDetail({ favorites, toggleFavorite }) {
     return `${property.price.toLocaleString()} EGP`
   }
 
+  const getFinishingTypeLabel = (type) => {
+    const labels = {
+      'finished': { en: 'Finished', ar: 'متشطبة' },
+      'semi-finished': { en: 'Semi-finished', ar: 'نصف تشطيب' },
+      'unfinished': { en: 'Unfinished', ar: 'غير متشطبة' }
+    }
+    return labels[type] ? labels[type][language] : type
+  }
+
+  const getFurnishingStatusLabel = (status) => {
+    const labels = {
+      'furnished': { en: 'Furnished', ar: 'مفروشة' },
+      'unfurnished': { en: 'Unfurnished', ar: 'غير مفروشة' },
+      'semi-furnished': { en: 'Semi-furnished', ar: 'نصف مفروشة' }
+    }
+    return labels[status] ? labels[status][language] : status
+  }
+
   const ownerPhone = property.ownerPhone || '+20 100 123 4567'
   const ownerEmail = property.ownerEmail || 'owner@egypthomes.com'
-  const hasWhatsApp = property.hasWhatsApp !== undefined ? property.hasWhatsApp : true
+  const hasWhatsApp = property.hasWhatsApp !== undefined ? property.hasWhatsApp : false
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8" dir={language === 'ar' ? 'rtl' : 'ltr'}>
@@ -122,8 +140,8 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           </div>
 
-          {/* Key Details */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          {/* Key Details - 6 Items */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
             <div className="bg-amber-50 p-4 rounded-lg text-center">
               <FaBed className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
               <p className="font-semibold text-gray-800">{property.bedrooms}</p>
@@ -146,6 +164,24 @@ function PropertyDetail({ favorites, toggleFavorite }) {
               </p>
               <p className="text-sm text-gray-600">
                 {language === 'ar' ? 'الطابق' : 'Floor'}
+              </p>
+            </div>
+            <div className="bg-amber-50 p-4 rounded-lg text-center">
+              <FaPaintRoller className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
+              <p className="font-semibold text-gray-800">
+                {getFinishingTypeLabel(property.finishingType) || 'N/A'}
+              </p>
+              <p className="text-sm text-gray-600">
+                {language === 'ar' ? 'التشطيب' : 'Finishing'}
+              </p>
+            </div>
+            <div className="bg-amber-50 p-4 rounded-lg text-center">
+              <FaCouch className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
+              <p className="font-semibold text-gray-800">
+                {getFurnishingStatusLabel(property.furnishingStatus) || 'N/A'}
+              </p>
+              <p className="text-sm text-gray-600">
+                {language === 'ar' ? 'الفرش' : 'Furnishing'}
               </p>
             </div>
           </div>

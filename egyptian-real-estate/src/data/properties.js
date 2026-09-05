@@ -13,6 +13,8 @@ export const properties = [
     bathrooms: 1,
     area: 80,
     floorNumber: 3,
+    finishingType: "finished", // "finished", "semi-finished", "unfinished"
+    furnishingStatus: "unfurnished", // "furnished", "unfurnished", "semi-furnished"
     ownerPhone: "+20 111 234 5678",
     ownerEmail: "owner1@egypthomes.com",
     hasWhatsApp: true,
@@ -52,6 +54,8 @@ export const properties = [
     bathrooms: 1,
     area: 80,
     floorNumber: 3,
+    finishingType: "semi-finished",
+    furnishingStatus: "semi-furnished",
     ownerPhone: "+20 111 234 5678",
     ownerEmail: "owner1@egypthomes.com",
     hasWhatsApp: false,
