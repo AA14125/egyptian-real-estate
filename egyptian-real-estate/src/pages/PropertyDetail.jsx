@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaLayerGroup, FaWhatsapp, FaTimes, FaBuilding, FaHome, FaPaintRoller, FaCouch } from 'react-icons/fa'
+import { FaHeart, FaRegHeart, FaBed, FaBath, FaRuler, FaPhone, FaEnvelope, FaMapMarkerAlt, FaLayerGroup, FaWhatsapp, FaTimes, FaPaintRoller, FaCouch } from 'react-icons/fa'
 import { properties } from '../data/properties'
 import ImageGallery from '../components/ImageGallery'
 import AmenitiesList from '../components/AmenitiesList'
@@ -140,8 +140,8 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </div>
           </div>
 
-          {/* Key Details - 6 Items */}
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mb-8">
+          {/* Key Details Grid */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-8">
             <div className="bg-amber-50 p-4 rounded-lg text-center">
               <FaBed className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
               <p className="font-semibold text-gray-800">{property.bedrooms}</p>
@@ -166,24 +166,32 @@ function PropertyDetail({ favorites, toggleFavorite }) {
                 {language === 'ar' ? 'الطابق' : 'Floor'}
               </p>
             </div>
-            <div className="bg-amber-50 p-4 rounded-lg text-center">
-              <FaPaintRoller className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
-              <p className="font-semibold text-gray-800">
-                {getFinishingTypeLabel(property.finishingType) || 'N/A'}
-              </p>
-              <p className="text-sm text-gray-600">
-                {language === 'ar' ? 'التشطيب' : 'Finishing'}
-              </p>
-            </div>
-            <div className="bg-amber-50 p-4 rounded-lg text-center">
-              <FaCouch className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
-              <p className="font-semibold text-gray-800">
-                {getFurnishingStatusLabel(property.furnishingStatus) || 'N/A'}
-              </p>
-              <p className="text-sm text-gray-600">
-                {language === 'ar' ? 'الفرش' : 'Furnishing'}
-              </p>
-            </div>
+            
+            {/* Show Finishing Type only for Sale properties */}
+            {property.listingType === 'sale' && (
+              <div className="bg-amber-50 p-4 rounded-lg text-center">
+                <FaPaintRoller className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
+                <p className="font-semibold text-gray-800">
+                  {getFinishingTypeLabel(property.finishingType) || 'N/A'}
+                </p>
+                <p className="text-sm text-gray-600">
+                  {language === 'ar' ? 'التشطيب' : 'Finishing'}
+                </p>
+              </div>
+            )}
+            
+            {/* Show Furnishing Status only for Rent properties */}
+            {property.listingType === 'rent' && (
+              <div className="bg-amber-50 p-4 rounded-lg text-center">
+                <FaCouch className="text-2xl md:text-3xl text-amber-600 mx-auto mb-2" />
+                <p className="font-semibold text-gray-800">
+                  {getFurnishingStatusLabel(property.furnishingStatus) || 'N/A'}
+                </p>
+                <p className="text-sm text-gray-600">
+                  {language === 'ar' ? 'الفرش' : 'Furnishing'}
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Description */}
@@ -225,7 +233,6 @@ function PropertyDetail({ favorites, toggleFavorite }) {
             </h2>
             
             <div className="flex flex-col md:flex-row gap-4">
-              {/* Call Owner Button */}
               <button 
                 onClick={() => setShowPhone(!showPhone)}
                 className="btn-primary flex items-center justify-center"
@@ -238,7 +245,6 @@ function PropertyDetail({ favorites, toggleFavorite }) {
                 )}
               </button>
               
-              {/* Show Email Button */}
               <button 
                 onClick={() => setShowEmail(!showEmail)}
                 className="btn-secondary flex items-center justify-center"
@@ -252,7 +258,6 @@ function PropertyDetail({ favorites, toggleFavorite }) {
               </button>
             </div>
 
-            {/* Contact Info Display */}
             {(showPhone || showEmail) && (
               <div className="mt-4 pt-4 border-t border-amber-200 space-y-3">
                 {showPhone && (
@@ -262,7 +267,6 @@ function PropertyDetail({ favorites, toggleFavorite }) {
                       <span dir="ltr">{ownerPhone}</span>
                     </p>
                     
-                    {/* WhatsApp Status */}
                     <p className="text-sm flex items-center">
                       {hasWhatsApp ? (
                         <>
