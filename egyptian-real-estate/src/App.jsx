@@ -3,6 +3,7 @@ import { HashRouter as Router, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
+import ScrollToTop from './components/ScrollToTop'  // Import ScrollToTop
 import Home from './pages/Home'
 import Properties from './pages/Properties'
 import PropertyDetail from './pages/PropertyDetail'
@@ -29,6 +30,7 @@ function App() {
   return (
     <LanguageProvider>
       <Router>
+        <ScrollToTop />  {/* Add this line */}
         <div className="min-h-screen bg-gradient-to-b from-amber-50 to-orange-50 flex flex-col">
           <Navbar favoritesCount={favorites.length} />
           <main className="flex-grow">
